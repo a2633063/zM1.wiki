@@ -4,7 +4,7 @@ zM1支持接入home assistant(以下简称为ha).
 
 ## zM1设置
 
-zTC1通过MQTT服务器接入ha.通过[MQTT配置](https://github.com/a2633063/zTC1/wiki/开始使用#MQTT配置)使zTC1接入ha连接的MQTT服务器.即可
+zM1通过MQTT服务器接入ha.通过[MQTT配置](https://github.com/a2633063/zM1/wiki/开始使用#MQTT配置)使zM1接入ha连接的MQTT服务器.即可
 
 注意:必须能够用app通过mqtt进行控制,之后的homeassistant接入才能成功,如果app无法通过mqtt控制,请先完成固件及hass的mqtt的相关配置.
 
