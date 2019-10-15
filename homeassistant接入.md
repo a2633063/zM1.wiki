@@ -59,6 +59,9 @@ sensor:
     unit_of_measurement: 'mg/m³'
     icon: mdi:chemical-weapon
     value_template: '{{ value_json.formaldehyde }}'
+    availability_topic: "device/zm1/MACMAC/availability"
+    payload_available: 1
+    payload_not_available: 0
 
 input_number:
   zm1_brightness_MACMAC:
@@ -68,6 +71,9 @@ input_number:
     max: 4
     step: 1
     icon: mdi:weather-windy
+    availability_topic: "device/zm1/MACMAC/availability"
+    payload_available: 1
+    payload_not_available: 0
 
 automation:
 #获取zM1亮度
