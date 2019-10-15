@@ -71,9 +71,6 @@ input_number:
     max: 4
     step: 1
     icon: mdi:weather-windy
-    availability_topic: "device/zm1/MACMAC/availability"
-    payload_available: 1
-    payload_not_available: 0
 
 automation:
 #获取zM1亮度
