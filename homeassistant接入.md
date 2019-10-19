@@ -29,9 +29,6 @@ sensor:
     unit_of_measurement: '°C'
     icon: 'mdi:thermometer'
     value_template: '{{ value_json.temperature }}'
-    availability_topic: "device/zm1/MACMAC/availability"
-    payload_available: 1
-    payload_not_available: 0
   - platform: mqtt
     name: 'zm1_MACMAC_humidity'
     # friendly_name: 湿度
@@ -39,14 +36,8 @@ sensor:
     unit_of_measurement: '%'
     icon: mdi:water-percent
     value_template: '{{ value_json.humidity }}'
-    availability_topic: "device/zm1/MACMAC/availability"
-    payload_available: 1
-    payload_not_available: 0
   - platform: mqtt
     name: 'zm1_MACMAC_pm25'
-    availability_topic: "device/zm1/MACMAC/availability"
-    payload_available: 1
-    payload_not_available: 0
     # friendly_name: PM25
     state_topic: 'device/zm1/MACMAC/sensor'
     unit_of_measurement: 'μg/m³'
@@ -59,9 +50,6 @@ sensor:
     unit_of_measurement: 'mg/m³'
     icon: mdi:chemical-weapon
     value_template: '{{ value_json.formaldehyde }}'
-    availability_topic: "device/zm1/MACMAC/availability"
-    payload_available: 1
-    payload_not_available: 0
 
 input_number:
   zm1_brightness_MACMAC:
