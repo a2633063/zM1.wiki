@@ -4,6 +4,10 @@ Welcome to the zM1 wiki!
 
 ## wiki更新记录:
 
+20191021:
+
+增加wiki 固件烧录文档
+
 ### 20191015:
 
 **homeassistant接入:**
