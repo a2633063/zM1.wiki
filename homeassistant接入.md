@@ -18,7 +18,9 @@ zM1通过MQTT服务器接入ha.通过[MQTT配置](https://github.com/a2633063/zM
 
 (mac地址可以在app设备设置页面中点击mac地址直接复制)
 
->  注意:如果接入多个zM1,请保证以下 `name`字段唯一性
+>  注意:如果接入多个zM1,请保证以下 `name`字段唯一性(替换MAC已经保证了唯一性)
+
+20200410:更改了配置方式,由原来的input配合自动化修改为使用light实体配置亮度
 
 ```
 sensor:
@@ -51,57 +53,37 @@ sensor:
     icon: mdi:chemical-weapon
     value_template: '{{ value_json.formaldehyde }}'
 
-input_number:
-  zm1_brightness_MACMAC:
-    name: zm1亮度_MACMAC
-    initial: 4
-    min: 0
-    max: 4
-    step: 1
-    icon: mdi:weather-windy
-
-automation:
-#获取zM1亮度
-  - alias: get_zm1_brightness_MACMAC
-    trigger:
-      platform: mqtt
-      topic: 'device/zm1/MACMAC/state'
-    action:
-      - service: homeassistant.turn_off
-        data:
-          entity_id: automation.set_zm1_brightness_MACMAC
-      - service: input_number.set_value
-        data_template:
-          entity_id: input_number.zm1_brightness_MACMAC
-          value: "{{ trigger.payload_json.brightness }}"
-#设置zM1亮度
-  - alias: set_zm1_brightness_MACMAC
-    trigger:
-      platform: state
-      entity_id: input_number.zm1_brightness_MACMAC
-    action:
-      - service: homeassistant.turn_on
-        data:
-          entity_id: automation.set_zm1_brightness_MACMAC
-      - service: mqtt.publish
-        data_template:
-          topic: 'device/zm1/MACMAC/set'
-          retain: false
-          payload: "{\"mac\":\"MACMAC\",\"brightness\":{{ states('input_number.zm1_brightness_MACMAC') | int }}}"
-#设置zM1发送亮度自动化延时打开
-  - alias: open_set_zm1_brightness_MACMAC_delay
-    trigger:
-      platform: mqtt
-      topic: 'device/zm1/MACMAC/state'
-    action:
-      - delay: 00:00:00.20
-      - service: homeassistant.turn_on
-        data:
-          entity_id: automation.set_zm1_brightness_MACMAC
+light:
+  - platform: mqtt
+    name: zm1_MACMAC_brightness
+    schema: template
+    command_topic: "device/zm1/MACMAC/set"
+    state_topic: "device/zm1/MACMAC/state"
+    command_on_template: >
+      {"mac": "MACMAC"
+      {%- if brightness is defined -%}
+      , "brightness": {{ ((brightness-1) / 64 )|int +1 }}
+      {%- else -%}
+      , "brightness": 4
+      {%- endif -%}
+      }
+    command_off_template: '{"mac": "MACMAC", "brightness": 0}'
+    state_template: >
+      {%- if value_json.brightness == 0 -%}
+        off
+      {%- else -%}
+        on
+      {%- endif -%}
+    brightness_template: >
+      {%- if value_json.brightness is defined -%}
+        {{ ( value_json.brightness *64 )|int }}
+      {%- endif -%}
 
 
 homeassistant:
   customize:
+    light.zm1_MACMAC_brightness:
+      friendly_name: zM1亮度
     sensor.zm1_MACMAC_temperature:
       friendly_name: zM1温度
     sensor.zm1_MACMAC_humidity:
@@ -110,5 +92,6 @@ homeassistant:
       friendly_name: zM1 PM2.5
     sensor.zm1_MACMAC_hcho:
       friendly_name: zM1甲醛
+
 ```
 

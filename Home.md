@@ -4,7 +4,15 @@ Welcome to the zM1 wiki!
 
 ## wiki更新记录:
 
-20191021:
+### 20200410:
+
+**homeassistant接入:**
+
+```
+1. 修改hass接入方式,由原来的input配合自动化修改为使用light实体配置亮度
+```
+
+### 20191021:
 
 增加wiki 固件烧录文档
 
