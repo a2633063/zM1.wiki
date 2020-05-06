@@ -4,6 +4,10 @@ Welcome to the zM1 wiki!
 
 ## wiki更新记录:
 
+### 20200506:
+
+**修改图库地址**
+
 ### 20200410:
 
 **homeassistant接入:**
