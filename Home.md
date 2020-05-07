@@ -4,6 +4,14 @@ Welcome to the zM1 wiki!
 
 ## wiki更新记录:
 
+### 20200507:
+
+**通信协议:**
+
+```
+增加za1联动功能通信协议说明
+```
+
 ### 20200506:
 
 **修改图库地址**
@@ -13,7 +21,7 @@ Welcome to the zM1 wiki!
 **homeassistant接入:**
 
 ```
-1. 修改hass接入方式,由原来的input配合自动化修改为使用light实体配置亮度
+修改hass接入方式,由原来的input配合自动化修改为使用light实体配置亮度
 ```
 
 ### 20191021:
@@ -25,6 +33,6 @@ Welcome to the zM1 wiki!
 **homeassistant接入:**
 
 ```
-1. hass配置中增加设备离线时hass上显示不可用状态.
+hass配置中增加设备离线时hass上显示不可用状态.
 ```
 
