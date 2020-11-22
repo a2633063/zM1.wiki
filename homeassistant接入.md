@@ -26,6 +26,7 @@ zM1通过MQTT服务器接入ha.通过[MQTT配置](https://github.com/a2633063/zM
 sensor:
   - platform: mqtt
     name: 'zm1_MACMAC_temperature'
+    unique_id: zm1_MACMAC_temperature
     # friendly_name: 温度
     state_topic: 'device/zm1/MACMAC/sensor'
     unit_of_measurement: '°C'
@@ -33,6 +34,7 @@ sensor:
     value_template: '{{ value_json.temperature }}'
   - platform: mqtt
     name: 'zm1_MACMAC_humidity'
+    unique_id: zm1_MACMAC_humidity
     # friendly_name: 湿度
     state_topic: 'device/zm1/MACMAC/sensor'
     unit_of_measurement: '%'
@@ -40,6 +42,7 @@ sensor:
     value_template: '{{ value_json.humidity }}'
   - platform: mqtt
     name: 'zm1_MACMAC_pm25'
+    unique_id: zm1_MACMAC_pm25
     # friendly_name: PM25
     state_topic: 'device/zm1/MACMAC/sensor'
     unit_of_measurement: 'μg/m³'
@@ -47,6 +50,7 @@ sensor:
     value_template: '{{ value_json.PM25 }}'
   - platform: mqtt
     name: 'zm1_MACMAC_hcho'
+    unique_id: zm1_MACMAC_hcho
     # friendly_name: 甲醛
     state_topic: 'device/zm1/MACMAC/sensor'
     unit_of_measurement: 'mg/m³'
@@ -56,6 +60,7 @@ sensor:
 light:
   - platform: mqtt
     name: zm1_MACMAC_brightness
+    unique_id: zm1_MACMAC_brightness
     schema: template
     command_topic: "device/zm1/MACMAC/set"
     state_topic: "device/zm1/MACMAC/state"
