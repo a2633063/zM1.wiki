@@ -21,68 +21,76 @@ zM1通过MQTT服务器接入ha.通过[MQTT配置](https://github.com/a2633063/zM
 >  注意:如果接入多个zM1,请保证以下 `name`字段唯一性(替换MAC已经保证了唯一性)
 
 20200410:更改了配置方式,由原来的input配合自动化修改为使用light实体配置亮度
+20230615:更改了配置内容，设配ha 2022.12.0版本
 
 ```
-sensor:
-  - platform: mqtt
-    name: 'zm1_MACMAC_temperature'
-    unique_id: zm1_MACMAC_temperature
-    # friendly_name: 温度
-    state_topic: 'device/zm1/MACMAC/sensor'
-    unit_of_measurement: '°C'
-    icon: 'mdi:thermometer'
-    value_template: '{{ value_json.temperature }}'
-  - platform: mqtt
-    name: 'zm1_MACMAC_humidity'
-    unique_id: zm1_MACMAC_humidity
-    # friendly_name: 湿度
-    state_topic: 'device/zm1/MACMAC/sensor'
-    unit_of_measurement: '%'
-    icon: mdi:water-percent
-    value_template: '{{ value_json.humidity }}'
-  - platform: mqtt
-    name: 'zm1_MACMAC_pm25'
-    unique_id: zm1_MACMAC_pm25
-    # friendly_name: PM25
-    state_topic: 'device/zm1/MACMAC/sensor'
-    unit_of_measurement: 'μg/m³'
-    icon: mdi:blur
-    value_template: '{{ value_json.PM25 }}'
-  - platform: mqtt
-    name: 'zm1_MACMAC_hcho'
-    unique_id: zm1_MACMAC_hcho
-    # friendly_name: 甲醛
-    state_topic: 'device/zm1/MACMAC/sensor'
-    unit_of_measurement: 'mg/m³'
-    icon: mdi:chemical-weapon
-    value_template: '{{ value_json.formaldehyde }}'
-
-light:
-  - platform: mqtt
-    name: zm1_MACMAC_brightness
-    unique_id: zm1_MACMAC_brightness
-    schema: template
-    command_topic: "device/zm1/MACMAC/set"
-    state_topic: "device/zm1/MACMAC/state"
-    command_on_template: >
-      {"mac": "MACMAC"
-      {%- if brightness is defined -%}
-      , "brightness": {{ ((brightness-1) / 64 )|int +1 }}
-      {%- else -%}
-      , "brightness": 4
-      {%- endif -%}
-      }
-    command_off_template: '{"mac": "MACMAC", "brightness": 0}'
-    state_template: >
-      {%- if value_json.brightness == 0 -%}
-        off
-      {%- else -%}
-        on
-      {%- endif -%}
-    brightness_template: >
-      {%- if value_json.brightness is defined -%}
-        {{ ( value_json.brightness *64 )|int }}
-      {%- endif -%}
+mqtt:
+  sensor:
+    - name: 'zm1_MACMAC_temperature'
+      unique_id: zm1_MACMAC_temperature
+#     friendly_name: 温度
+      state_topic: 'device/zm1/MACMAC/sensor'
+      unit_of_measurement: '°C'
+      icon: 'mdi:thermometer'
+      value_template: '{{ value_json.temperature }}'
+#      availability_topic: "device/zm1/MACMAC/availability"
+#      payload_available: 1
+#      payload_not_available: 0
+    - name: 'zm1_MACMAC_humidity'
+      unique_id: zm1_MACMAC_humidity
+#     friendly_name: 湿度
+      state_topic: 'device/zm1/MACMAC/sensor'
+      unit_of_measurement: '%'
+      icon: mdi:water-percent
+      value_template: '{{ value_json.humidity }}'
+#      availability_topic: "device/zm1/MACMAC/availability"
+#      payload_available: 1
+#      payload_not_available: 0
+    - name: 'zm1_MACMAC_pm25'
+      unique_id: zm1_MACMAC_pm25
+#      availability_topic: "device/zm1/MACMAC/availability"
+#      payload_available: 1
+#      payload_not_available: 0
+#      friendly_name: PM25
+      state_topic: 'device/zm1/MACMAC/sensor'
+      unit_of_measurement: 'μg/m³'
+      icon: mdi:blur
+      value_template: '{{ value_json.PM25 }}'
+    - name: 'zm1_MACMAC_hcho'
+      unique_id: zm1_MACMAC_hcho
+#     friendly_name: 甲醛
+      state_topic: 'device/zm1/MACMAC/sensor'
+      unit_of_measurement: 'mg/m³'
+      icon: mdi:chemical-weapon
+      value_template: '{{ value_json.formaldehyde }}'
+#      availability_topic: "device/zm1/MACMAC/availability"
+#      payload_available: 1
+#      payload_not_available: 0
+  light:
+      name: zm1_MACMAC_brightness
+      unique_id: zm1_MACMAC_brightness
+      schema: template
+      command_topic: "device/zm1/MACMAC/set"
+      state_topic: "device/zm1/MACMAC/state"
+      command_on_template: >
+        {"mac": "MACMAC"
+        {%- if brightness is defined -%}
+        , "brightness": {{ ((brightness-1) / 64 )|int +1 }}
+        {%- else -%}
+        , "brightness": 4
+        {%- endif -%}
+        }
+      command_off_template: '{"mac": "MACMAC", "brightness": 0}'
+      state_template: >
+        {%- if value_json.brightness == 0 -%}
+          off
+        {%- else -%}
+          on
+        {%- endif -%}
+      brightness_template: >
+        {%- if value_json.brightness is defined -%}
+          {{ ( value_json.brightness *64 )|int }}
+        {%- endif -%}
 
 
 homeassistant:
