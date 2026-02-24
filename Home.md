@@ -4,6 +4,14 @@ Welcome to the zM1 wiki!
 
 ## wiki更新记录:
 
+### 20260224:
+
+**homeassistant接入:**
+
+```
+修改配置文件: 为传感器增加device_class字段,以解决在hk中不显示部分传感器的问题
+```
+
 ### 20200507:
 
 **通信协议:**
