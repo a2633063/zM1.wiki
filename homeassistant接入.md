@@ -24,11 +24,14 @@ zM1通过MQTT服务器接入ha.通过[MQTT配置](https://github.com/a2633063/zM
 
 20230615:更改了配置内容，适配ha 2022.12.0版本
 
+20260224:为传感器增加device_class字段,以解决在hk中不显示部分传感器的问题
+
 ```
 mqtt:
   sensor:
     - name: 'zm1_MACMAC_temperature'
       unique_id: zm1_MACMAC_temperature
+      device_class: temperature
 #     friendly_name: 温度
       state_topic: 'device/zm1/MACMAC/sensor'
       unit_of_measurement: '°C'
@@ -39,6 +42,7 @@ mqtt:
 #      payload_not_available: 0
     - name: 'zm1_MACMAC_humidity'
       unique_id: zm1_MACMAC_humidity
+      device_class: humidity
 #     friendly_name: 湿度
       state_topic: 'device/zm1/MACMAC/sensor'
       unit_of_measurement: '%'
@@ -49,6 +53,7 @@ mqtt:
 #      payload_not_available: 0
     - name: 'zm1_MACMAC_pm25'
       unique_id: zm1_MACMAC_pm25
+      device_class: pm25
 #      availability_topic: "device/zm1/MACMAC/availability"
 #      payload_available: 1
 #      payload_not_available: 0
@@ -59,6 +64,7 @@ mqtt:
       value_template: '{{ value_json.PM25 }}'
     - name: 'zm1_MACMAC_hcho'
       unique_id: zm1_MACMAC_hcho
+      device_class: volatile_organic_compounds
 #     friendly_name: 甲醛
       state_topic: 'device/zm1/MACMAC/sensor'
       unit_of_measurement: 'mg/m³'
